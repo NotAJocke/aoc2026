@@ -1,35 +1,63 @@
 use std::{collections::HashMap, fmt::Display};
 
 pub fn part1(input: &str) -> impl Display {
-    let map = build_occurence_map(input.trim());
+    let map = build_occurence_map(input);
 
-    let mut v: Vec<_> = map.into_iter().collect();
-    v.sort_by(|(_, a), (_, b)| b.cmp(a));
+    let mut top = [(0u32, 0usize); 3];
+    let mut min = 0;
 
-    v.iter().take(3).fold(1, |acc, (x, _)| acc * x)
+    for (value, count) in map {
+        if count > top[min].1 {
+            top[min] = (value, count);
+            min = find_min_index(&top);
+        }
+    }
+
+    top.into_iter()
+        .fold(1, |acc, (value, _)| acc * (value as u64))
 }
 
 pub fn part2(input: &str) -> impl Display {
-    let map = build_occurence_map(input.trim());
+    let map = build_occurence_map(input);
 
-    let mut v: Vec<_> = map.into_iter().collect();
-    v.sort_by(|(_, a), (_, b)| a.cmp(b));
+    let mut top = [(0u32, usize::MAX); 3];
+    let mut max = 0;
 
-    v.iter().take(3).fold(1, |acc, (x, _)| acc * x)
+    for (value, count) in map {
+        if count < top[max].1 {
+            top[max] = (value, count);
+            max = find_max_index(&top);
+        }
+    }
+
+    top.into_iter()
+        .fold(1, |acc, (value, _)| acc * (value as u64))
 }
 
-fn build_occurence_map(input: &str) -> HashMap<u32, u32> {
+fn build_occurence_map(input: &str) -> HashMap<u32, usize> {
     input.lines().fold(HashMap::new(), |mut acc, line| {
         let n = line.parse().unwrap();
 
-        if let Some(entry) = acc.get_mut(&n) {
-            *entry += 1;
-        } else {
-            acc.insert(n, 1);
-        }
+        *acc.entry(n).or_default() += 1;
 
         acc
     })
+}
+
+fn find_min_index(arr: &[(u32, usize); 3]) -> usize {
+    arr.iter()
+        .enumerate()
+        .min_by_key(|(_, (_, c))| *c)
+        .unwrap()
+        .0
+}
+
+fn find_max_index(arr: &[(u32, usize); 3]) -> usize {
+    arr.iter()
+        .enumerate()
+        .max_by_key(|(_, (_, c))| *c)
+        .unwrap()
+        .0
 }
 
 #[cfg(test)]
