@@ -9,3 +9,6 @@ edition = "2024"
 
 [profile.dev]
 codegen-backend = "cranelift"
+
+[profile.test]
+codegen-backend = "cranelift"

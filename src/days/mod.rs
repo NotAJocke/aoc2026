@@ -34,5 +34,6 @@ fn timed<T: std::fmt::Display>(label: &str, f: impl FnOnce() -> T) {
 }
 
 days! {
-    0 => day00
+    0 => day00,
+    1 => day01,
 }
