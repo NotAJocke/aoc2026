@@ -11,3 +11,4 @@ Everything is done **without AI**, there’s no point. I focus on idiomatic Rust
 | Day                                    | Part 1 | Part 2 | Benchmarks          |
 | -------------------------------------- | ------ | ------ | ------------------- |
 | [Day 1: Dusty Shed](src/days/day01.rs) | ✅     | ✅     | `67.12µs / 54.17µs` |
+| [Day 2: Fulminating Farmland](src/days/day02.rs) | ✅     | ✅     | `11.96µs / 37.08µs` |
